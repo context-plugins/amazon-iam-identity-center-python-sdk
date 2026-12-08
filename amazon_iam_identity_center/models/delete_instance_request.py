@@ -1,0 +1,15 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import TypedDict
+
+from ..core import SdkBaseModel
+
+
+class DeleteInstanceRequest(SdkBaseModel):
+    instance_arn: str = Field(alias="InstanceArn")
+    """The ARN of the instance of IAM Identity Center under which the operation will run."""
+
+
+class DeleteInstanceRequestDict(TypedDict):
+    instance_arn: str
